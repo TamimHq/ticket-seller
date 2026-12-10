@@ -9,7 +9,7 @@ Pick a bus seat by walking through the bus. Look at the coach at the stand, step
     npm install
     npm run dev      # http://localhost:5173
     npm test
-    npm run build    # one self-contained dist/index.html
+    npm run build    # site in dist/
 
 ## Where things are
 
@@ -18,7 +18,8 @@ Pick a bus seat by walking through the bus. Look at the coach at the stand, step
 | `src/layouts.ts` | Seat plans as data. Add a coach here |
 | `src/booking.ts` | Seat limit, 10 minute hold, totals |
 | `src/stage.ts` | Photoreal stage: films, pictures and clickable seats |
-| `src/media.json`, `src/hotspots.json` | Picture links, and the outline of every seat |
+| `public/media/` | Films and pictures for each coach |
+| `src/hotspots.json` | The outline of every seat |
 | `tools/` | Makes the layout plates and seat outlines for a new coach |
 | `src/main.ts` | Booking panel |
 
