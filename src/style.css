@@ -1,0 +1,75 @@
+:root{--ink:#1c2530;--soft:#5d6873;--line:#e2e5e8;--paper:#fff;--red:#c8321f;--sun:#ffb21a;--pink:#f08ab8;--grey:#7d858c;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{font:16px/1.5 "Hind Siliguri",system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #1b6fd0;outline-offset:2px}
+[hidden]{display:none!important}
+#app{height:100dvh;display:grid;grid-template:auto 1fr/1fr 380px;grid-template-areas:"head head" "stage panel"}
+header{grid-area:head;display:flex;align-items:center;gap:28px;padding:8px 20px;background:var(--red);color:#fff}
+.brand{font:700 24px/1 "Baloo Da 2",sans-serif;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{min-height:44px;padding:0 14px;border-radius:8px;white-space:nowrap}
+nav button[aria-current]{background:#fff;color:var(--red);font-weight:600}
+nav button small{opacity:.85;font-size:13px;margin-left:5px}
+nav button:disabled{cursor:default;color:#ffe3dd}
+#stage{grid-area:stage;position:relative;background:#ffe9cb;overflow:hidden}
+#stage canvas{display:block;position:absolute;inset:0}
+#loading{position:absolute;inset:0;display:grid;place-items:center;margin:0}
+#views,#decks{position:absolute;left:50%;translate:-50% 0;display:flex;background:#fff;border-radius:12px;padding:4px;box-shadow:0 4px 18px #1c253033;z-index:2}
+#views{bottom:18px}#decks{top:16px}
+#views button,#decks button{min-height:44px;padding:0 16px;border-radius:9px;white-space:nowrap;font-weight:500}
+#views [aria-pressed=true],#decks [aria-pressed=true]{background:var(--ink);color:#fff}
+#hint{position:absolute;bottom:80px;left:50%;translate:-50% 0;background:#1c2530cc;color:#fff;border-radius:8px;padding:4px 12px;font-size:14px;white-space:nowrap;z-index:2;pointer-events:none}
+#aisle{position:absolute;right:16px;bottom:90px;display:grid;gap:6px;z-index:2}
+#aisle button{width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 3px 12px #1c253033;touch-action:none;user-select:none}
+#toast{position:absolute;top:16px;left:16px;background:#fff;border-radius:10px;padding:8px 14px;box-shadow:0 3px 14px #1c253026;opacity:0;transition:opacity .25s;max-width:calc(100% - 32px);z-index:3;pointer-events:none;font-size:15px}
+#toast.on{opacity:1}
+#panel{grid-area:panel;overflow:auto;border-left:1px solid var(--line);display:flex;flex-direction:column}
+.body{padding:18px 20px;flex:1}
+h1,h2{font-family:"Baloo Da 2",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:30px}h2{font-size:22px}
+.sub{color:var(--soft);margin:2px 0 14px}
+.coach{display:grid;grid-template-columns:10px 1fr auto;gap:2px 12px;width:100%;text-align:left;padding:9px 0;border-top:1px solid var(--line);min-height:56px}
+.coach i{grid-row:1/3;border-radius:4px;background:var(--c)}
+.coach b{font-weight:600}.coach span{color:var(--soft);font-size:14px}.coach em{font-style:normal;text-align:right;white-space:nowrap}
+.coach[aria-pressed=true]{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 12%,#fff),#fff)}
+.coach[aria-pressed=true] b::after{content:" ✓"}
+.map{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.deckname{font-weight:600;margin:10px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr) 26px repeat(2,1fr);gap:5px;max-width:330px}
+.s{min-height:44px;border:1.5px solid #9aa4ad;border-radius:8px;font-size:14px;background:#fff;padding:0}
+.s.berth{min-height:54px}
+.s:hover:enabled{border-color:var(--ink)}
+.s[aria-pressed=true]{background:var(--sun);border-color:#a86f00;font-weight:600}
+.s.taken{background:var(--grey);border-color:var(--grey);color:#fff;cursor:not-allowed}
+.s.female{background:var(--pink);border-color:var(--pink);color:#3b0b22;cursor:not-allowed}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--soft)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:4px;border:1.5px solid #9aa4ad;margin-right:5px;vertical-align:-2px}
+.foot{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 20px 16px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.sum b{font-size:24px}.hold{font-size:14px;color:var(--red);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chips button{min-height:44px;padding:0 12px;border-radius:9px;background:#fff3d6;font-size:15px}
+.go{width:100%;min-height:50px;border-radius:11px;background:var(--red);color:#fff;font-weight:600}
+.go:disabled{background:#d9dcdf;color:#5d6873;cursor:not-allowed}
+.plain{min-height:44px;text-decoration:underline;padding:0}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+label{display:block;margin:14px 0 4px;font-weight:500}
+input,select{width:100%;min-height:48px;border:1.5px solid #9aa4ad;border-radius:9px;padding:0 12px;background:#fff}
+.ticket{margin-top:14px;background:#fff3d6;border-radius:14px;padding:18px;position:relative}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:#fff}
+.ticket::before{left:-11px}.ticket::after{right:-11px}
+.ticket .big{font:700 30px/1 "Baloo Da 2",sans-serif}
+.ticket hr{border:0;border-top:2px dashed #cda95b;margin:14px 0}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:0}dt{font-size:14px;color:#6d5a2b}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--soft);margin:12px 0 0}
+.check{display:flex;gap:8px;align-items:center;font-weight:400;font-size:15px;min-height:44px;margin:8px 0 0}.check input{width:20px;min-height:20px;height:20px;flex:none}
+@media(max-width:820px){
+ #app{grid-template:auto 46dvh 1fr/1fr;grid-template-areas:"head" "stage" "panel"}
+ header{padding:4px 12px;gap:12px}.brand{font-size:19px}nav button{padding:0 10px;font-size:15px}nav small{display:none}
+ #panel{border:0}.body{padding:14px 16px}.foot{padding:10px 16px 12px}h1{font-size:25px}
+ #views{bottom:10px}#views button,#decks button{padding:0 12px;font-size:15px}#hint{bottom:66px;font-size:13px}#aisle{bottom:70px;right:10px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

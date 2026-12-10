@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ticket Seller 3D</title>
+<meta name="claude:search" content="Interactive 3D bus ticket booking demo. Look at a coach from outside, step inside, pick a seat from a sliced-open seat map, sit in it to see the view, and make a practice booking. Sample fares only.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700&family=Hind+Siliguri:wght@400;500;600&display=swap">
+</head>
+<body>
+<div id="app">
+  <header>
+    <strong class="brand">Ticket Seller</strong>
+    <nav aria-label="Vehicle" id="modes"></nav>
+  </header>
+  <main id="stage" aria-label="3D view of the bus">
+    <p id="loading">Bringing the bus to the stand…</p>
+    <div id="views" role="group" aria-label="Camera"></div>
+    <div id="hint"></div>
+    <div id="decks" role="group" aria-label="Deck" hidden></div>
+    <div id="aisle" hidden><button data-w="1" aria-label="Walk forward">▲</button><button data-w="-1" aria-label="Walk back">▼</button></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <aside id="panel" aria-label="Booking"></aside>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
