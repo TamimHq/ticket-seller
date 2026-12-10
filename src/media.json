@@ -1,0 +1,31 @@
+{
+ "classic": {
+  "out": "hf_20261210_041316_e9b12b7d-f1fa-4b0d-ad75-496f182d0b18.png",
+  "in": "hf_20261210_041317_cdc9c59d-d81b-4c09-934c-e37fd0e8bc0a.png",
+  "map": "hf_20261210_041317_6637860f-071e-4aa7-ac3f-580c80064c5d.png",
+  "view": "hf_20261210_042012_f0eac7cb-c8c3-4c20-8096-2210913c555c.webp",
+  "idle": "hf_20261210_041544_121c5927-a62c-492d-b044-0aca3c701bc6.mp4",
+  "board": "hf_20261210_041545_bd935ec7-a7b3-40f5-b7c3-786b81c3dea5.mp4",
+  "ride": "hf_20261210_042606_cd6b0173-30fe-448c-aef5-5c1c3673df5e.mp4",
+  "leave": "hf_20261210_041813_509ec0cf-0c0f-4787-a6e8-de1a764dd13d.mp4"
+ },
+ "sleeper": {
+  "out": "hf_20261210_041811_739592ce-9768-4eeb-899c-a146267ed925.webp",
+  "in": "hf_20261210_041537_e912ffa6-ef44-4541-ad81-5df963869cfb.png",
+  "map": "hf_20261210_041812_a0f9f75d-3065-40e9-839d-a1969c53ab8d.webp",
+  "mapU": "hf_20261210_042013_c8040153-3c59-4cb4-9aa0-debf9baa05b5.webp",
+  "view": "hf_20261210_041536_bc888ef3-f541-4228-bd4a-0ed0f426ce22.png",
+  "idle": "hf_20261210_042606_73035dd6-22d3-4612-813e-c009717dbdf3.mp4",
+  "board": "hf_20261210_042240_5a5caedd-e1a9-4e35-a482-f3429518524b.mp4",
+  "ride": "hf_20261210_042224_f2cafbcb-704c-4c35-a551-11ca410cdccd.mp4"
+ },
+ "hybrid": {
+  "out": "hf_20261210_042238_af65b712-e697-4b71-83b8-29ca0dbdc01b.webp",
+  "in": "hf_20261210_041537_adae3f58-30c5-4f24-84b1-2288ada68254.png",
+  "map": "hf_20261210_042237_d6639fdd-f73f-4338-82ee-4917b5407488.webp",
+  "mapU": "hf_20261210_041536_1b98f1f0-c8e3-49aa-adfa-4ee6e74177fe.png",
+  "view": "hf_20261210_042012_f0eac7cb-c8c3-4c20-8096-2210913c555c.webp",
+  "viewBerth": "hf_20261210_041536_bc888ef3-f541-4228-bd4a-0ed0f426ce22.png",
+  "rideBerth": "hf_20261210_042224_f2cafbcb-704c-4c35-a551-11ca410cdccd.mp4"
+ }
+}

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import type { Coach, Deck, Place } from './layouts';
+import type { Coach, Deck, Place } from '../../src/layouts';
 import { seatedFigure } from './people';
 
 export const FLOOR = 1.05;

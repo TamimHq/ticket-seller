@@ -17,14 +17,14 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 let toastTimer = 0;
 function toast(t: string) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastTimer); toastTimer = window.setTimeout(() => e.classList.remove('on'), 3200); }
 const decks = () => [...new Set(booking.coach.places.map((p) => p.deck))];
-const paint = () => stage?.bus.refresh(booking.selected, hover);
+const paint = () => stage?.refresh(booking.selected, hover);
 
-function view(v: View, p?: Place) { stage?.go(v, p); controls(); }
+function view(v: View, p?: Place) { void stage?.go(v, p); controls(); }
 function controls() {
   const v = stage?.view ?? 'outside', touch = matchMedia('(pointer:coarse)').matches;
   $('#views').innerHTML = ([['outside', 'Outside'], ['inside', 'Step inside'], ['plan', 'Seat map']] as const).map(([k, t]) => `<button data-view="${k}" aria-pressed="${v === k}">${t}</button>`).join('');
-  $('#hint').textContent = { outside: 'Drag to walk around the bus', inside: touch ? 'Drag to look, arrows to walk, tap a seat' : 'Drag to look, scroll to walk, click a seat', plan: touch ? 'Tap a seat. Pinch to zoom' : 'Click a seat. Scroll to zoom', seat: 'Your view on the road. Drag to look around' }[v];
-  $('#aisle').hidden = v !== 'inside';
+  $('#hint').textContent = { outside: 'Boarding at the stand', inside: touch ? 'Tap a seat. Swipe to look around' : 'Click a seat', plan: touch ? 'Tap a seat. Swipe along the bus' : 'Click a seat', seat: 'Your view on the road' }[v];
+  $('#sound').textContent = stage?.sound ? 'Sound on' : 'Sound off';
   const d = $('#decks'); d.hidden = v !== 'plan' || decks().length < 2;
   d.innerHTML = (['lower', 'upper'] as Deck[]).map((k) => `<button data-deck="${k}" aria-pressed="${stage?.deck === k}">${k === 'lower' ? 'Lower' : 'Upper'} deck</button>`).join('');
 }
@@ -67,7 +67,7 @@ function detailsStep() {
 }
 function ticketStep() {
   const t = issued!, c = booking.coach;
-  return `<div class="body"><h1>You're on board</h1><p class="sub">Watch the bus leave the stand.</p>
+  return `<div class="body"><h1>You're on board</h1><p class="sub">Your practice booking is done.</p>
   <div class="ticket"><div class="big">Dhaka to Teknaf</div><hr><dl><div><dt>Passenger</dt><dd>${esc(name || 'Passenger')}</dd></div><div><dt>Seats</dt><dd>${t.seats.map((p) => p.label).join(', ')}</dd></div><div><dt>Coach</dt><dd>${c.name}</dd></div><div><dt>Leaves</dt><dd>${c.date}, ${c.time}</dd></div><div><dt>Board at</dt><dd>${stop}</dd></div><div><dt>Fare</dt><dd>${taka(t.total)}</dd></div></dl><hr>Sample ${t.code}. Not valid for travel.</div></div>
   <div class="foot"><button class="go" data-do="again">Book another trip</button></div>`;
 }
@@ -95,16 +95,12 @@ document.addEventListener('click', (e) => {
   if (d.do === 'again') loadCoach(booking.coach.id);
   if (d.do === 'confirm') {
     const total = booking.total; issued = { seats: booking.confirm(), total, code: 'TS-' + Math.random().toString(36).slice(2, 7).toUpperCase() };
-    step = 'ticket'; paint(); stage?.depart(); controls(); render();
+    step = 'ticket'; paint(); void stage?.depart(); controls(); render();
   }
 });
 panel.addEventListener('input', (e) => { const t = e.target as HTMLInputElement; if (t.id === 'nm') name = t.value; if (t.id === 'st') stop = t.value; if (t.id === 'sim') simulate = t.checked; });
-for (const b of document.querySelectorAll<HTMLElement>('#aisle button')) {
-  b.addEventListener('pointerdown', () => stage?.stride(+b.dataset.w!));
-  for (const k of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(k, () => stage?.stride(0));
-}
-addEventListener('keydown', (e) => { if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return; if (e.key === 'ArrowUp') stage?.stride(1); if (e.key === 'ArrowDown') stage?.stride(-1); if (e.key === 'Escape' && stage?.view === 'seat') view('inside'); });
-addEventListener('keyup', () => stage?.stride(0));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && stage?.view === 'seat') view('inside'); });
+$('#sound').addEventListener('click', () => { stage?.setSound(!stage.sound); controls(); });
 
 $('#modes').innerHTML = `<button aria-current="true">Bus</button>` + ['Train', 'Plane', 'Launch'].map((m) => `<button disabled>${m}<small>later</small></button>`).join('');
 render();
@@ -114,21 +110,17 @@ setInterval(() => {
   const c = $('#clock'); if (c) c.textContent = clock();
 }, 1000);
 
-async function start() {
-  try { await Promise.race([Promise.all([document.fonts.load('700 40px "Baloo Da 2"', 'টিকিট A'), document.fonts.load('600 40px "Hind Siliguri"', 'A')]), new Promise((r) => setTimeout(r, 1500))]); } catch { /* system fonts are fine */ }
-  try {
-    stage = new Stage($('#stage'));
-    stage.load(booking.coach);
-  } catch { stage = null; $('#loading').textContent = '3D is not available in this browser. You can still pick seats from the list.'; $('#views').hidden = true; return; }
-  $('#loading').remove();
+function start() {
+  stage = new Stage($('#stage'));
+  stage.load(booking.coach);
   stage.onPick = choose;
-  stage.onHover = (p) => { if (p !== hover) { hover = p; paint(); $('#hint').textContent = p ? `${p.label}, ${p.status === 'free' ? taka(p.price) : 'taken'}` : $('#hint').textContent; if (!p) controls(); } };
-  stage.onBoard = () => {
+  stage.onHover = (p) => { hover = p; if (p) $('#hint').textContent = `${p.label}, ${p.status === 'free' ? taka(p.price) : 'taken'}`; else controls(); };
+  setInterval(() => {
     const free = booking.coach.places.filter((p) => p.status === 'free' && !booking.selected.includes(p));
-    if (!simulate || step !== 'seats' || simulated >= 8 || !free.length) return;
+    if (!simulate || step !== 'seats' || simulated >= 8 || !free.length || document.hidden) return;
     const p = free[Math.floor(Math.random() * free.length)]; p.status = 'taken'; simulated++;
-    toast(`Simulated passenger boarded: seat ${p.label}`); paint(); render();
-  };
+    toast(`Simulated passenger took seat ${p.label}`); paint(); render();
+  }, 14000);
   paint(); controls();
 }
 start();

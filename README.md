@@ -17,9 +17,9 @@ Pick a bus seat by walking through the bus. Look at the coach at the stand, step
 | --- | --- |
 | `src/layouts.ts` | Seat plans as data. Add a coach here |
 | `src/booking.ts` | Seat limit, 10 minute hold, totals |
-| `src/bus.ts` | The 3D bus, built from a seat plan |
-| `src/world.ts`, `src/people.ts` | Terminal, road, passengers |
-| `src/stage.ts` | Camera moves and seat picking |
+| `src/stage.ts` | Photoreal stage: films, pictures and clickable seats |
+| `src/media.json`, `src/hotspots.json` | Picture links, and the outline of every seat |
+| `tools/` | Makes the layout plates and seat outlines for a new coach |
 | `src/main.ts` | Booking panel |
 
 Next: booking server, payments, apps, then launch, plane and train.

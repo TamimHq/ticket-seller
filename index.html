@@ -15,11 +15,11 @@
     <nav aria-label="Vehicle" id="modes"></nav>
   </header>
   <main id="stage" aria-label="3D view of the bus">
-    <p id="loading">Bringing the bus to the stand…</p>
+    <p id="failed">The pictures could not load. You can still pick seats from the list.</p>
     <div id="views" role="group" aria-label="Camera"></div>
     <div id="hint"></div>
     <div id="decks" role="group" aria-label="Deck" hidden></div>
-    <div id="aisle" hidden><button data-w="1" aria-label="Walk forward">▲</button><button data-w="-1" aria-label="Walk back">▼</button></div>
+    <button id="sound" type="button">Sound off</button>
     <div id="toast" role="status" aria-live="polite"></div>
   </main>
   <aside id="panel" aria-label="Booking"></aside>

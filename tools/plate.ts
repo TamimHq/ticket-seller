@@ -4,7 +4,7 @@
  */
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { Bus, FLOOR, deckY } from '../src/bus';
+import { Bus, FLOOR, deckY } from './blockout/bus';
 import { coaches } from '../src/layouts';
 
 const q = new URLSearchParams(location.search);
