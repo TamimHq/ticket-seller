@@ -10,7 +10,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const app = $('#app'), ui = $('#ui'), tag = $('#tag'), heroFilm = $<HTMLVideoElement>('#hero'), film = $<HTMLVideoElement>('#film');
 const order = [coaches[0], coaches[2], coaches[1]]; // cheapest first, the way they drive
-const start: Record<string, [number, number]> = { classic: [0, -0.16], sleeper: [0.16, -0.34], hybrid: [0.1, -0.3] };
+const start: Record<string, [number, number]> = { classic: [0, -0.1], sleeper: [0.16, -0.2], hybrid: [0.1, -0.2] };
 const stops = ['Arambagh counter', 'Sayedabad terminal', 'Kanchpur bridge'];
 
 let scene: Scene = 'hero', coach: Coach = order[0], booking = new Booking(coach), seat: Place | null = null, dragged = false;

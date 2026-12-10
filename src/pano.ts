@@ -13,7 +13,7 @@ export class Pano {
     const sh = (t: number, s: string) => { const o = gl.createShader(t)!; gl.shaderSource(o, s); gl.compileShader(o); return o; };
     const pr = gl.createProgram()!;
     gl.attachShader(pr, sh(gl.VERTEX_SHADER, '#version 300 es\nout vec2 p;void main(){vec2 v=vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.;p=v;gl_Position=vec4(v,0,1);}'));
-    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, '#version 300 es\nprecision highp float;in vec2 p;out vec4 o;uniform sampler2D t;uniform vec4 c;uniform vec2 f;void main(){vec3 d=normalize(vec3(p.x*f.x*c.z,p.y*f.y,1.));float a=c.y,b=c.x;d.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*d.yz*vec2(1.);d=vec3(d.x,d.y,d.z);float u=(atan(d.x,d.z)+b)/6.2831853+.5,v=.5-asin(clamp(d.y,-1.,1.))/3.14159265;o=vec4(textureLod(t,vec2(u,v),0.).rgb,1.);}'));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, '#version 300 es\nprecision highp float;in vec2 p;out vec4 o;uniform sampler2D t;uniform vec4 c;uniform vec2 f;void main(){vec3 d=normalize(vec3(p.x*f.x*c.z,p.y*f.y,1.));float a=-c.y,b=c.x;d.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*d.yz*vec2(1.);d=vec3(d.x,d.y,d.z);float u=(atan(d.x,d.z)+b)/6.2831853+.5,v=.5-asin(clamp(d.y,-1.,1.))/3.14159265;o=vec4(textureLod(t,vec2(u,v),0.).rgb,1.);}'));
     gl.linkProgram(pr); gl.useProgram(pr);
     for (const n of ['c', 'f']) this.u[n] = gl.getUniformLocation(pr, n);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
