@@ -9,7 +9,8 @@ const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySele
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const app = $('#app'), ui = $('#ui'), tag = $('#tag'), heroFilm = $<HTMLVideoElement>('#hero'), film = $<HTMLVideoElement>('#film');
-const order = [coaches[0], coaches[2], coaches[1]]; // cheapest first, the way they drive
+const order = coaches; // the way they drive
+const ladder = [coaches[0], coaches[2], coaches[1]]; // cheapest first, for upgrades
 const start: Record<string, [number, number]> = { classic: [0, -0.1], sleeper: [0.16, -0.2], hybrid: [0.1, -0.2] };
 const stops = ['Arambagh counter', 'Sayedabad terminal', 'Kanchpur bridge'];
 
@@ -18,7 +19,7 @@ let name = '', stop = stops[0], sound = false, token = 0;
 let sold: { seats: Place[]; total: number; code: string } | null = null;
 const world = new World($('#view'), $('#world'), calm), pano = new Pano($<HTMLCanvasElement>('#pano'));
 const low = (c: Coach) => Math.min(...c.places.map((p) => p.price));
-const next = () => order[order.indexOf(coach) + 1];
+const next = () => ladder[ladder.indexOf(coach) + 1];
 const flipped = () => !!seat && seat.x > 0;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, calm ? 0 : ms));
 const go = (s: Scene) => { scene = s; app.dataset.scene = s; app.dataset.coach = coach.id; render(); };

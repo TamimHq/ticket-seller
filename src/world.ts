@@ -37,7 +37,7 @@ export class World {
     this.road.innerHTML = [0, 1, 2].map((i) => `<i style="top:${i * ROAD_H}px;height:${ROAD_H}px;background-image:url(${img('road.webp')});background-size:${ROAD_W}px ${ROAD_H}px;${i === 1 ? '' : 'transform:scaleY(-1)'}"></i>`).join('');
     el.append(this.road);
     let x = 0;
-    for (const coach of [coaches[0], coaches[2], coaches[1]]) {
+    for (const coach of coaches) {
       const w = (coach.length + 2.2) * M, h = (w * 9) / 16, b = document.createElement('div');
       b.className = 'bus'; b.dataset.coach = coach.id; b.style.cssText = `left:${x}px;top:${LANE_Y - h / 2}px;width:${w}px;height:${h}px`;
       const two = coach.places.some((p) => p.deck === 'upper');
