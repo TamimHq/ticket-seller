@@ -4,10 +4,10 @@ src, ids = sys.argv[1], json.load(open(sys.argv[2]))
 out = {}
 for coach, places in ids.items():
     out[coach] = {}
-    for shot in ['in', 'map'] + (['mapU'] if coach != 'classic' else []):
+    for shot in ['top'] + (['topU'] if coach != 'classic' else []):
         im = cv2.imread(f'{src}/pl_{coach}_{shot}_id.png'); hot = im[..., 2] > 250; res = {}
         for i, (pid, deck) in enumerate(places):
-            if (shot == 'map' and deck == 'upper') or (shot == 'mapU' and deck == 'lower'): continue
+            if (shot == 'top' and deck == 'upper') or (shot == 'topU' and deck == 'lower'): continue
             m = (hot & (abs(im[..., 1].astype(int) - 4 * (i + 1)) < 2)).astype(np.uint8)
             if m.sum() < (350 if shot == 'in' else 80): continue
             m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((15, 15)))
