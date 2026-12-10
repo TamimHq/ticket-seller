@@ -68,7 +68,7 @@ const hybrid = [
 ];
 
 export const coaches: Coach[] = [
-  { id: 'classic', name: 'Classic 36', note: 'Non-AC chairs, 2+2', ac: false, date: '14 Dec 2026', time: '8:30 pm', paint: '#d63a2b', trim: '#ffe9c7', fabric: '#2f6f8f', length: FRONT + 9 * 0.86 + 0.5, height: 2.2, places: nonAc },
-  { id: 'sleeper', name: 'Sleeper 30', note: 'AC berths, 1+2', ac: true, date: '16 Dec 2026', time: '9:15 pm', paint: '#0f6a73', trim: '#f2c14e', fabric: '#e8e2d4', length: FRONT + 5 * 1.9 + 0.35, height: 2.55, places: sleeper },
-  { id: 'hybrid', name: 'Hybrid 43', note: 'AC chairs + berths', ac: true, date: '16 Dec 2026', time: '10:00 pm', paint: '#27479b', trim: '#f4f6fb', fabric: '#8c3b3b', length: FRONT + 9 * 1.04 + 0.5, height: 2.65, places: hybrid },
+  { id: 'classic', name: 'Classic', note: 'Non-AC reclining chairs', ac: false, date: '14 Dec 2026', time: '8:30 pm', paint: '#d63a2b', trim: '#ffe9c7', fabric: '#2f6f8f', length: FRONT + 9 * 0.86 + 0.5, height: 2.2, places: nonAc },
+  { id: 'sleeper', name: 'Sleeper', note: 'AC, lie-flat beds', ac: true, date: '16 Dec 2026', time: '9:15 pm', paint: '#0f6a73', trim: '#f2c14e', fabric: '#e8e2d4', length: FRONT + 5 * 1.9 + 0.35, height: 2.55, places: sleeper },
+  { id: 'hybrid', name: 'Hybrid', note: 'AC chairs, beds above', ac: true, date: '16 Dec 2026', time: '10:00 pm', paint: '#27479b', trim: '#f4f6fb', fabric: '#8c3b3b', length: FRONT + 9 * 1.04 + 0.5, height: 2.65, places: hybrid },
 ];

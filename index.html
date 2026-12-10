@@ -4,25 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ticket Seller 3D</title>
-<meta name="description" content="Interactive 3D bus ticket booking demo. Look at a coach from outside, step inside, pick a seat from a sliced-open seat map, sit in it to see the view, and make a practice booking. Sample fares only.">
+<meta name="description" content="Book a bus seat the cinematic way. Three coaches drive beside the sea, the camera rises, the roofs lift off, you pick a seat and dive into it, look around in 360 degrees, then get a glass ticket. Practice version with sample fares.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700&family=Hind+Siliguri:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;600&display=swap">
 </head>
 <body>
-<div id="app">
-  <header>
-    <strong class="brand">Ticket Seller</strong>
-    <nav aria-label="Vehicle" id="modes"></nav>
-  </header>
-  <main id="stage" aria-label="3D view of the bus">
-    <p id="failed">The pictures could not load. You can still pick seats from the list.</p>
-    <div id="views" role="group" aria-label="Camera"></div>
-    <div id="hint"></div>
-    <div id="decks" role="group" aria-label="Deck" hidden></div>
-    <button id="sound" type="button">Sound off</button>
-    <div id="toast" role="status" aria-live="polite"></div>
-  </main>
-  <aside id="panel" aria-label="Booking"></aside>
+<div id="app" data-scene="hero">
+  <div id="view"><div id="world"></div></div>
+  <div id="open"><video id="hero" muted loop playsinline preload="auto"></video></div>
+  <canvas id="pano" aria-label="360 degree view from your seat"></canvas>
+  <video id="film" muted playsinline preload="auto"></video>
+  <div id="haze" aria-hidden="true"></div>
+  <div id="tag" class="glass" aria-hidden="true"></div>
+  <header><strong>Ticket Seller</strong><button class="pill dark" data-do="sound" aria-pressed="false">Sound off</button></header>
+  <main id="ui"></main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="list" aria-label="All seats"></dialog>
 </div>
 <script type="module" src="/src/main.ts"></script>
 </body>
