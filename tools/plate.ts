@@ -43,7 +43,7 @@ drop.forEach((o) => o.removeFromParent());
 
 const mask = q.get('mode') === 'mask';
 if (shot === 'pano') {
-  const place = coach.places.find((p) => p.id === ({ classic: 'D-1', sleeper: 'L-C1', hybrid: 'S-D1' } as Record<string, string>)[coach.id])!, eye = new THREE.Vector3(place.kind === 'berth' ? -0.78 : -0.72, deckY(coach, place) + (place.kind === 'berth' ? 0.75 : 1.2), place.z + (place.kind === 'berth' ? 0.62 : -0.05));
+  const place = coach.places.find((p) => p.id === ({ classic: 'D-1', sleeper: 'L-C1', hybrid: 'S-C1' } as Record<string, string>)[coach.id])!, eye = new THREE.Vector3(place.kind === 'berth' ? -0.78 : -0.72, deckY(coach, place) + (place.kind === 'berth' ? 0.75 : 1.2), place.z + (place.kind === 'berth' ? 0.62 : -0.05));
   scene.background = new THREE.Color('#bcd4e6'); scene.add(new THREE.HemisphereLight('#fff', '#b9ad95', 1.6)); const l = new THREE.PointLight('#fff', 6, 9, 1.5); l.position.set(0, FLOOR + 1.9, place.z); scene.add(l);
   scene.add(new THREE.Mesh(new THREE.PlaneGeometry(400, 400).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#c9b48c' })));
   const rt = new THREE.WebGLCubeRenderTarget(1024, { type: THREE.HalfFloatType }), cc = new THREE.CubeCamera(0.05, 300, rt); cc.position.copy(eye); scene.add(cc); cc.update(r, scene);
