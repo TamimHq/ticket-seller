@@ -17,15 +17,20 @@
   "view": "hf_20261210_041536_bc888ef3-f541-4228-bd4a-0ed0f426ce22.png",
   "idle": "hf_20261210_042606_73035dd6-22d3-4612-813e-c009717dbdf3.mp4",
   "board": "hf_20261210_042240_5a5caedd-e1a9-4e35-a482-f3429518524b.mp4",
-  "ride": "hf_20261210_042224_f2cafbcb-704c-4c35-a551-11ca410cdccd.mp4"
+  "ride": "hf_20261210_042224_f2cafbcb-704c-4c35-a551-11ca410cdccd.mp4",
+  "leave": "hf_20261210_042840_398f1216-cb7c-4725-b641-c3a04f0a627b.mp4"
  },
  "hybrid": {
   "out": "hf_20261210_042238_af65b712-e697-4b71-83b8-29ca0dbdc01b.webp",
   "in": "hf_20261210_041537_adae3f58-30c5-4f24-84b1-2288ada68254.png",
   "map": "hf_20261210_042237_d6639fdd-f73f-4338-82ee-4917b5407488.webp",
   "mapU": "hf_20261210_041536_1b98f1f0-c8e3-49aa-adfa-4ee6e74177fe.png",
-  "view": "hf_20261210_042012_f0eac7cb-c8c3-4c20-8096-2210913c555c.webp",
+  "view": "hf_20261210_042638_ea309e24-c536-4128-98f1-114a05a1eb26.webp",
   "viewBerth": "hf_20261210_041536_bc888ef3-f541-4228-bd4a-0ed0f426ce22.png",
-  "rideBerth": "hf_20261210_042224_f2cafbcb-704c-4c35-a551-11ca410cdccd.mp4"
+  "rideBerth": "hf_20261210_042224_f2cafbcb-704c-4c35-a551-11ca410cdccd.mp4",
+  "board": "hf_20261210_042840_e38bfb21-4de0-4ee1-80a2-8736513daf5a.mp4",
+  "leave": "hf_20261210_043141_516e483c-d4e6-438a-810b-7f38b19eaf6c.mp4",
+  "idle": "hf_20261210_043141_14ac5b61-9456-4735-816d-5b0f43013d50.mp4",
+  "ride": "hf_20261210_043439_ec541660-eb88-4880-83ac-577511e85f58.mp4"
  }
 }

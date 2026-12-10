@@ -84,6 +84,7 @@ export class Stage {
     this.film.pause(); this.film.classList.remove('on'); this.still.src = src; this.shot = shot; this.host.dataset.shot = shot;
     if (shot !== 'out' && shot !== 'map' && shot !== 'mapU' && shot !== 'view') delete this.plate.dataset.move;
     this.draw(); this.plate.classList.remove('cut');
+    const sc = this.plate.parentElement!; sc.scrollLeft = shot.startsWith('map') ? 0 : (sc.scrollWidth - sc.clientWidth) / 2;
     return true;
   }
   private clear() { this.tint.innerHTML = this.line.innerHTML = ''; }
@@ -111,6 +112,6 @@ export class Stage {
     const state = (p: Place) => (this.chosen.includes(p) ? 'mine' : p.status);
     const list = this.coach.places.filter((p) => set[p.id]);
     this.tint.innerHTML = list.filter((p) => state(p) !== 'free').map((p) => `<path class="${state(p)}" d="${set[p.id].d}"/>`).join('');
-    this.line.innerHTML = [...list].reverse().map((p) => { const s = set[p.id], r = this.shot === 'in' && s.w < 46; return `<g data-spot="${p.id}" class="spot ${state(p)}"><path d="${s.d}"/>${r ? '' : `<text x="${s.x}" y="${s.y}">${esc(p.label)}</text>`}</g>`; }).join('');
+    this.line.innerHTML = [...list].reverse().map((p) => { const s = set[p.id], r = this.shot === 'in' && s.w < 72; return `<g data-spot="${p.id}" class="spot ${state(p)}"><path d="${s.d}"/>${r ? '' : `<text x="${s.x}" y="${s.y}">${esc(p.label)}</text>`}</g>`; }).join('');
   }
 }

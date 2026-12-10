@@ -15,7 +15,7 @@ for coach, places in ids.items():
             if not cs: continue
             cs = [cv2.approxPolyDP(c, 1.5, True)[:, 0] for c in cs]
             big = max(cs, key=lambda c: cv2.contourArea(c)); x, y, w, h = cv2.boundingRect(big)
-            res[pid] = {'d': ''.join('M' + 'L'.join(f'{a},{b}' for a, b in c) + 'Z' for c in cs), 'x': x + w // 2, 'y': y + h // 2, 'w': w}
+            res[pid] = {'d': ''.join('M' + 'L'.join(f'{a},{b}' for a, b in c) + 'Z' for c in cs), 'x': x + w // 2, 'y': y + (int(w * 0.3) if shot == 'in' and places[i][1] == 'lower' and coach != 'sleeper' else h // 2), 'w': w}
         out[coach][shot] = res
 json.dump(out, open('src/hotspots.json', 'w'), separators=(',', ':'))
 print({c: {s: len(v) for s, v in x.items()} for c, x in out.items()})
