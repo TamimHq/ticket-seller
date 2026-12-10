@@ -51,7 +51,7 @@ async function toSeats(c: Coach) {
   const n = ++token; if (c !== coach || booking.coach !== c) { coach = c; } if (booking.coach !== c) booking = new Booking(c);
   seat = null; world.setDeck('lower'); pano.hide(); clearFilm(); app.dataset.top = '1'; world.running = true; world.roofs(false); hideTag(); world.hover(null); app.dataset.busy = '1'; go('seats');
   world.focus(c); world.mark(null, booking.selected); wipe(c.name, 'Choose your seat'); void pano.load(img(c.id + '-pano.webp')); warm(`away-${c.id}.mp4`);
-  await world.fly(world.shotCoach(c), 1.7); if (n !== token) return; delete app.dataset.busy;
+  await world.fly(world.shotCoach(c), 1.7); if (n !== token) return; delete app.dataset.busy; render();
 }
 function markSeat(p: Place | null, picked: boolean) {
   if (scene !== 'seats' || app.dataset.busy || !p) return;
@@ -74,7 +74,7 @@ async function depart() {
   const total = booking.total; const look = lookCoach(); sold = { total, seats: booking.confirm(), code: 'TS-' + Math.random().toString(36).slice(2, 7).toUpperCase() };
   const n = ++token; app.dataset.busy = '1'; go('done');
   await play(`away-${look.id}.mp4`, flipped()); if (n !== token) return;
-  delete app.dataset.top; pano.hide(); heroFilm.currentTime = 0; void heroFilm.play().catch(() => {}); await wait(100); clearFilm(); delete app.dataset.busy;
+  delete app.dataset.top; pano.hide(); heroFilm.currentTime = 0; void heroFilm.play().catch(() => {}); await wait(100); clearFilm(); delete app.dataset.busy; render();
 }
 async function again() { ++token; seat = null; sold = null; name = ''; booking = new Booking(coach); go('hero'); }
 
@@ -134,7 +134,7 @@ document.addEventListener('click', (e) => {
   const b = (e.target as HTMLElement).closest<HTMLElement>('button'); if (!b) return; const d = b.dataset;
   if (d.coach) return hoverCoach(coaches.find((c) => c.id === d.coach)!);
   if (d.deck) { seat = null; world.setDeck(d.deck as Deck); world.mark(null, booking.selected); hideTag(); return render(); }
-  if (d.seat) { $<HTMLDialogElement>('#list').close(); const p = coach.places.find((x) => x.id === d.seat)!; world.setDeck(p.deck); seat = p; world.mark(p, booking.selected); render(); place(); return; }
+  if (d.seat) { $<HTMLDialogElement>('#list').close(); const p = coach.places.find((x) => x.id === d.seat)!; world.setDeck(p.deck); seat = p; world.mark(p, booking.selected); return void dive(); }
   switch (d.do) {
     case 'start': return void toCoaches('hero');
     case 'coaches': return void toCoaches('bus');

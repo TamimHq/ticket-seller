@@ -1,6 +1,6 @@
 # Ticket Seller 3D
 
-Pick a bus seat by walking through the bus. Look at the coach at the stand, step inside, slice the roof off for a seat map, sit in a seat to see the view, then book.
+Book a bus seat the cinematic way: buses drive beside the sea, the camera rises, the roofs lift off, you pick a seat, dive into it, look around in 360 degrees and get your ticket.
 
 **Practice version:** fares and coaches are samples, no payment is taken and no real ticket is issued.
 
@@ -17,10 +17,9 @@ Pick a bus seat by walking through the bus. Look at the coach at the stand, step
 | --- | --- |
 | `src/layouts.ts` | Seat plans as data. Add a coach here |
 | `src/booking.ts` | Seat limit, 10 minute hold, totals |
-| `src/stage.ts` | Photoreal stage: films, pictures and clickable seats |
-| `public/media/` | Films and pictures for each coach |
+| `src/world.ts` | Moving road, coaches, camera and clickable seats |
+| `src/pano.ts` | Drag-to-look 360 degree view |
+| `src/main.ts` | The journey from opening shot to ticket |
 | `src/hotspots.json` | The outline of every seat |
+| `public/media/` | Films and pictures |
 | `tools/` | Makes the layout plates and seat outlines for a new coach |
-| `src/main.ts` | Booking panel |
-
-Next: booking server, payments, apps, then launch, plane and train.

@@ -61,7 +61,7 @@ export class World {
   get portrait() { return this.view.clientHeight > this.view.clientWidth; }
   private get long() { return this.portrait ? this.view.clientHeight : this.view.clientWidth; }
 
-  shotAll = (): Cam => ({ x: this.total / 2, y: LANE_Y - 40, s: (this.long * (this.portrait ? 0.98 : 0.94)) / this.total });
+  shotAll = (): Cam => { const s = (this.long * (this.portrait ? 0.66 : 0.94)) / this.total; return { x: this.total / 2 + (this.portrait ? (this.long * 0.08) / s : 0), y: LANE_Y - 40, s }; };
   shotCoach = (c: Coach) => (): Cam => { const b = this.body(c); return { x: b.x, y: LANE_Y, s: (this.long * (this.portrait ? 0.74 : 0.9)) / b.w }; };
   shotSeat = (c: Coach, p: Place) => (): Cam => { const q = this.seatAt(c, p), s = this.shotCoach(c)(); return { x: q.x, y: q.y, s: s.s * 2.1 }; };
   body(c: Coach) { return this.bodies.find((b) => b.coach === c)!; }
