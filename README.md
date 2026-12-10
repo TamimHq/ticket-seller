@@ -1,6 +1,6 @@
 # Ticket Seller 3D
 
-Book a bus seat the cinematic way: buses drive beside the sea, the camera rises, the roofs lift off, you pick a seat, dive into it, look around in 360 degrees and get your ticket.
+Book a bus seat the cinematic way: buses drive a hill road above the clouds, the camera rises, the roofs lift off, you pick a seat, dive into it, look around in 360 degrees and get your ticket.
 
 **Practice version:** fares and coaches are samples, no payment is taken and no real ticket is issued.
 

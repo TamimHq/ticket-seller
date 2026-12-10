@@ -72,3 +72,8 @@ dialog{border:0;border-radius:22px;padding:20px;width:min(420px,calc(100% - 32px
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #ui{transition:opacity .25s}#app[data-busy] #ui{opacity:0}#app[data-busy] #ui *{pointer-events:none}
+#mist{position:absolute;inset:0;pointer-events:none;overflow:hidden;transition:opacity .8s}#app:not([data-scene=coach]) #mist{opacity:.35}
+#mist i{position:absolute;width:70vmax;height:30vmax;left:100%;background:radial-gradient(closest-side,#fffffff0,#ffffff80 45%,#fff0),radial-gradient(closest-side at 30% 60%,#ffffffc0,#fff0);filter:blur(14px);opacity:.5;animation:mist 11s linear infinite}
+#mist i:nth-child(1){top:-14vmax}#mist i:nth-child(2){top:-9vmax;animation-delay:-5s;animation-duration:14s}#mist i:nth-child(3){bottom:-17vmax;animation-delay:-8s;animation-duration:9s}
+@keyframes mist{from{transform:translateX(-200vw) scale(1)}to{transform:translateX(20vmax) scale(1.2)}}
+@media(orientation:portrait){#mist i{left:-10%;top:-30vmax!important;bottom:auto!important;animation-name:mistp}#mist i:nth-child(1){margin-left:60%}#mist i:nth-child(2){margin-left:-55vmax}#mist i:nth-child(3){margin-left:75%}@keyframes mistp{to{transform:translateY(150vmax)}}}

@@ -71,12 +71,12 @@ async function dive() {
 }
 const lookCoach = () => (seat?.kind === 'berth' ? coaches[1] : coach);
 async function depart() {
-  const total = booking.total; const look = lookCoach(); sold = { total, seats: booking.confirm(), code: 'TS-' + Math.random().toString(36).slice(2, 7).toUpperCase() };
+  const total = booking.total; sold = { total, seats: booking.confirm(), code: 'TS-' + Math.random().toString(36).slice(2, 7).toUpperCase() };
   const n = ++token; app.dataset.busy = '1'; go('done');
-  await play(`away-${look.id}.mp4`, flipped()); if (n !== token) return;
-  delete app.dataset.top; pano.hide(); heroFilm.currentTime = 0; void heroFilm.play().catch(() => {}); await wait(100); clearFilm(); delete app.dataset.busy; render();
+  await play(`away-${coach.id}.mp4`, flipped()); if (n !== token) return;
+  delete app.dataset.top; pano.hide(); heroFilm.currentTime = 0; void heroFilm.play().catch(() => {}); delete app.dataset.busy; render(); // the film's last frame stays up behind the ticket
 }
-async function again() { ++token; seat = null; sold = null; name = ''; booking = new Booking(coach); go('hero'); }
+async function again() { ++token; seat = null; sold = null; name = ''; booking = new Booking(coach); go('hero'); clearFilm(); }
 
 // Floating label over a coach or a seat
 function hideTag() { tag.classList.remove('on'); }

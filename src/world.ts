@@ -5,8 +5,8 @@ interface Spot { d: string; x: number; y: number; w: number }
 const spots = hotspots as unknown as Record<string, Record<string, Record<string, Spot>>>;
 export const img = (n: string) => new URL('media/' + n, document.baseURI).href;
 
-// World units are road-picture pixels: 43.4 of them make one metre.
-const M = 43.4, ROAD_W = 2304, ROAD_H = 1520, LANE_Y = 872, GAP = 110;
+// World units are the road picture at 1.4 times its size: 43.4 units make one metre.
+const M = 43.4, ROAD_W = 2304 * 1.4, ROAD_H = 1520 * 1.4, LANE_Y = 1151, GAP = 110;
 export interface Cam { x: number; y: number; s: number }
 interface Body { coach: Coach; el: HTMLElement; svg: SVGSVGElement; lower: HTMLImageElement; upper?: HTMLImageElement; x: number; y: number; w: number; h: number; k: number }
 const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
@@ -33,7 +33,7 @@ export class World {
 
   constructor(private view: HTMLElement, private el: HTMLElement, private calm: boolean) {
     this.road.className = 'road'; this.road.style.cssText = `width:${ROAD_W * 5}px;height:${ROAD_H * 3}px;left:${-ROAD_W * 2}px;top:${-ROAD_H}px`;
-    // The sea and the trees repeat, mirrored, beyond the edges of the picture
+    // The forest repeats, mirrored, beyond the edges of the picture
     this.road.innerHTML = [0, 1, 2].map((i) => `<i style="top:${i * ROAD_H}px;height:${ROAD_H}px;background-image:url(${img('road.webp')});background-size:${ROAD_W}px ${ROAD_H}px;${i === 1 ? '' : 'transform:scaleY(-1)'}"></i>`).join('');
     el.append(this.road);
     let x = 0;
